@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CJ Barra | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="navbar">
+            <div class="name-logo">
+                <span class="name">CJ Barra</span>
+            </div>
+
+            <div class="links-container" id="navLinks">
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#skills">SKILLS</a>
+                <a href="#projects">PROJECTS</a>
+                <a href="#contact">CONTACT</a>
+
+                <div class="menu-theme">
+                    <span class="menu-theme-text">DARK MODE</span>
+                    <label class="theme-switch" for="themeToggle">
+                        <input type="checkbox" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="slider">
+                            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                            </svg>
+                            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                            <span class="knob"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <p class="hero-eyebrow">HELLO, I'M</p>
+
+                <h1 class="hero-title">
+                    Cyrus Jan <span>Barra.</span>
+                </h1>
+
+                <p class="hero-role">Grade 10 Student &amp; Aspiring Web Developer</p>
+
+                <p class="hero-intro">
+                    Welcome to my portfolio. I'm a student at Isabela National High School who enjoys
+                    learning web development, creating digital projects, and turning simple ideas into
+                    clean and interactive experiences.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">View My Work <span>→</span></a>
+                    <a href="#about" class="btn-secondary">More About Me</a>
+                </div>
+
+                <div class="hero-meta">
+                    <span class="meta-dot"></span>
+                    <span>Currently learning HTML, CSS &amp; JavaScript</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="photo-glow"></div>
+                <div class="photo-frame">
+                    <img src="ChatGPT Image Sep 25, 2026, 11_06_30 AM.png" alt="Portrait of Cyrus Jan Barra with eyes open" class="profile-photo profile-photo-light">
+                    <img src="closedeye.png" alt="Portrait of Cyrus Jan Barra with eyes closed" class="profile-photo profile-photo-dark">
+                </div>
+                <div class="photo-label">
+                    <span class="label-line"></span>
+                    <span>01 / INTRODUCTION</span>
+                </div>
+            </div>
+
+            <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
+                <span>SCROLL</span>
+                <span class="scroll-line"></span>
+            </a>
+        </section>
+
+        <section id="about">
+            <h1 class="page-heading">ABOUT PAGE</h1>
+        </section>
+
+        <section id="skills">
+            <h1 class="page-heading">SKILL PAGE</h1>
+        </section>
+
+        <section id="projects">
+            <h1 class="page-heading">PROJECT PAGE</h1>
+        </section>
+
+        <section id="contact">
+            <h1 class="page-heading">CONTACT PAGE</h1>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

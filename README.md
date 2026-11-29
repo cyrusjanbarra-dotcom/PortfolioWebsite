@@ -1,3 +1,3 @@
 # Git in VS Code
 
-Let's make some code changes!
+Let's make some code changes

@@ -208,7 +208,7 @@ nav {
 .theme-switch .slider .icon-moon {
     width: 13px;
     height: 13px;
-    color: var(--bg);
+    color: var(--text-secondary);
     position: relative;
     z-index: 1;
 }
@@ -569,15 +569,17 @@ nav {
         gap: 0;
         max-height: 0;
         opacity: 0;
+        visibility: hidden;
         overflow: hidden;
         background-color: var(--card);
         box-shadow: 0 1px 0 var(--border);
-        transition: max-height 0.35s ease, opacity 0.25s ease;
+        transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0.35s;
     }
 
     .links-container.open {
         max-height: 420px;
         opacity: 1;
+        visibility: visible;
         padding: 0.5rem 0 1rem;
     }
 
@@ -913,5 +915,619 @@ nav {
 
     .skill-card:hover {
         transform: none;
+    }
+}
+
+
+/* =================================
+   ABOUT SECTION - NEW LAYOUT
+================================= */
+
+.about-section {
+    padding: clamp(4rem, 8vw, 7rem)
+               clamp(1.25rem, 7vw, 8rem);
+    background: var(--bg);
+}
+
+.about-container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.about-heading {
+    max-width: 720px;
+    margin-bottom: 3rem;
+}
+
+.section-eyebrow {
+    margin: 0 0 0.8rem;
+    color: var(--accent-brand);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+}
+
+.about-title {
+    margin: 0;
+    font-size: clamp(2.3rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+}
+
+.about-title span {
+    color: var(--accent-brand);
+}
+
+.about-subtitle {
+    margin-top: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}
+
+/* MAIN INTRODUCTION */
+
+.about-intro {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: clamp(2rem, 6vw, 5rem);
+    margin-bottom: 3rem;
+}
+
+.about-main {
+    padding: clamp(1rem, 3vw, 2rem) 0;
+}
+
+.about-number {
+    display: inline-block;
+    margin-bottom: 1.3rem;
+    color: var(--accent-brand);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.about-main h2 {
+    margin: 0 0 1.2rem;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+}
+
+.about-main p {
+    max-width: 600px;
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.9;
+}
+
+.about-main p a {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-brand);
+    text-underline-offset: 3px;
+}
+
+/* ABOUT PHOTO */
+
+.about-photo {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 350px;
+}
+
+.about-photo-glow {
+    position: absolute;
+    width: 85%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--hero-soft);
+    box-shadow: 0 0 90px rgba(108, 76, 255, 0.15);
+}
+
+.about-photo-frame {
+    position: relative;
+    width: min(100%, 300px);
+    aspect-ratio: 0.85;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--card);
+    overflow: hidden;
+    transform: rotate(3deg);
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+    transition: transform 0.35s ease;
+}
+
+.about-photo-frame:hover {
+    transform: rotate(0deg) translateY(-5px);
+}
+
+.about-photo-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    transition: opacity 0.4s ease;
+}
+
+.about-photo-frame .profile-photo-light {
+    opacity: 1;
+}
+
+.about-photo-frame .profile-photo-dark {
+    opacity: 0;
+}
+
+[data-theme="dark"] .about-photo-frame .profile-photo-light {
+    opacity: 0;
+}
+
+[data-theme="dark"] .about-photo-frame .profile-photo-dark {
+    opacity: 1;
+}
+
+/* THREE ABOUT CARDS */
+
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.about-card {
+    position: relative;
+    min-width: 0;
+    min-height: 220px;
+    padding: 1.6rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    cursor: pointer;
+    overflow: hidden;
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        min-height 0.3s ease;
+}
+
+.about-card:hover,
+.about-card:focus-visible,
+.about-card.is-open {
+    border-color: var(--accent-brand);
+    transform: translateY(-5px);
+}
+
+.about-card:focus-visible {
+    outline: 2px solid var(--accent-brand);
+    outline-offset: 4px;
+}
+
+.about-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.about-card-heading .about-number {
+    margin: 0;
+    font-size: 0.65rem;
+}
+
+.about-card-icon {
+    color: var(--accent-brand);
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+}
+
+.about-card h2 {
+    margin: 2.2rem 0 0;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.3;
+    letter-spacing: -0.035em;
+}
+
+.about-card-details {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    margin-top: 0;
+    transition:
+        grid-template-rows 0.35s ease,
+        opacity 0.3s ease,
+        margin-top 0.3s ease;
+}
+
+.about-card-details > * {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.about-card-details p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    line-height: 1.8;
+}
+
+.about-card:hover .about-card-details,
+.about-card:focus-visible .about-card-details,
+.about-card.is-open .about-card-details {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 1rem;
+}
+
+.about-card:hover .about-card-icon,
+.about-card:focus-visible .about-card-icon,
+.about-card.is-open .about-card-icon {
+    transform: rotate(45deg);
+}
+
+/* TAGS */
+
+.about-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.about-tags span {
+    padding: 0.35rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-secondary);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.about-quote {
+    display: block;
+    margin-top: 1rem;
+    color: var(--accent-brand);
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .about-intro {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 2rem;
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .about-card:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .about-section {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+    }
+
+    .about-heading {
+        margin-bottom: 2rem;
+    }
+
+    .about-intro {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .about-main {
+        padding: 0;
+    }
+
+    .about-photo {
+        min-height: 300px;
+    }
+
+    .about-photo-frame {
+        width: min(75%, 280px);
+    }
+
+    .about-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card:last-child {
+        grid-column: auto;
+    }
+
+    .about-card {
+        min-height: 170px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    .about-card,
+    .about-card-details,
+    .about-card-icon,
+    .about-photo-frame {
+        transition: none;
+    }
+}
+
+
+/* =================================
+   SKILLS — HORIZONTAL TIMELINE
+================================= */
+.skills-section {
+    overflow: hidden;
+}
+
+.skills-timeline {
+    --timeline-line: var(--border);
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 1.25rem;
+    min-width: 0;
+    padding: 1.25rem 0 0.75rem;
+}
+
+.timeline-track {
+    position: absolute;
+    top: 2.05rem;
+    left: 8%;
+    right: 8%;
+    height: 2px;
+    background: var(--timeline-line);
+    overflow: hidden;
+}
+
+.timeline-track::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: var(--accent-brand);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.2s ease 0.2s;
+}
+
+.skills-timeline.is-visible .timeline-track::after {
+    transform: scaleX(1);
+}
+
+.timeline-item {
+    position: relative;
+    min-width: 0;
+    padding-top: 2.1rem;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.timeline-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.timeline-marker {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 1.35rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--accent-brand);
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--accent-brand);
+    font-size: 0.62rem;
+    font-weight: 700;
+    box-shadow: 0 0 0 5px var(--bg);
+}
+
+.timeline-card {
+    height: 100%;
+    min-height: 255px;
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--card);
+    transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-brand);
+    box-shadow: 0 14px 34px rgba(108, 76, 255, 0.10);
+}
+
+.timeline-category {
+    display: block;
+    margin-bottom: 1.25rem;
+    color: var(--text-secondary);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+}
+
+.timeline-icon {
+    display: grid;
+    place-items: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-bottom: 1rem;
+    border-radius: 12px;
+    background: var(--hero-soft);
+    color: var(--accent-brand);
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.timeline-card h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 1.25rem;
+    letter-spacing: -0.03em;
+}
+
+.timeline-card p {
+    min-height: 3.4rem;
+    margin: 0.65rem 0 1.1rem;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    line-height: 1.7;
+}
+
+.timeline-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--accent-brand);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.timeline-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent-brand);
+}
+
+.timeline-hint {
+    display: none;
+    margin: 0.75rem 0 0;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    text-align: center;
+}
+
+.timeline-hint span {
+    color: var(--accent-brand);
+    padding: 0 0.3rem;
+}
+
+@media (max-width: 900px) {
+    .skills-timeline {
+        grid-template-columns: repeat(4, minmax(235px, 1fr));
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+        scrollbar-color: var(--accent-brand) var(--border);
+        padding: 1.25rem 0.25rem 1rem;
+    }
+
+    .timeline-item {
+        scroll-snap-align: start;
+    }
+
+    .timeline-hint {
+        display: block;
+    }
+}
+
+@media (max-width: 520px) {
+    .skills-timeline {
+        grid-template-columns: repeat(4, minmax(225px, 82vw));
+        gap: 0.85rem;
+    }
+
+    .timeline-card {
+        min-height: 245px;
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .timeline-item,
+    .timeline-track::after,
+    .timeline-card {
+        transition: none !important;
+        transform: none !important;
+    }
+
+    .timeline-item {
+        opacity: 1;
+    }
+
+    .timeline-track::after {
+        transform: scaleX(1);
+    }
+}
+
+.about-main {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+
+/* =================================
+   SKILLS TIMELINE ANIMATION
+================================= */
+
+/* Default: always visible */
+#skills .skills-heading,
+#skills .timeline-item {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hide only when JavaScript observer is ready */
+.skills-animation-ready #skills .skills-heading,
+.skills-animation-ready #skills .timeline-item {
+    opacity: 0;
+    transform: translateY(35px);
+    transition:
+        opacity 0.7s ease,
+        transform 0.7s ease;
+}
+
+/* Entrance animation */
+.skills-animation-ready #skills .skills-heading.is-visible,
+.skills-animation-ready #skills .timeline-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Timeline connecting line */
+#skills .timeline-track::after {
+    transition: transform 1.2s ease 0.2s;
+}
+
+#skills .skills-timeline.is-visible .timeline-track::after {
+    transform: scaleX(1);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    #skills .skills-heading,
+    #skills .timeline-item {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    #skills .timeline-track::after {
+        transform: scaleX(1);
+        transition: none;
     }
 }

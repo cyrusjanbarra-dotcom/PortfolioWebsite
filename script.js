@@ -124,3 +124,26 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
 });
+
+
+// LOADING SKELETON AND SECTION TRANSITIONS
+(() => {
+    const skeleton = document.getElementById('skeleton');
+    const hide = () => {
+        skeleton.classList.add('is-done');
+        setTimeout(() => skeleton.remove(), 400);
+    };
+    // Stays for 1.5 seconds after loading so it is easy to see
+    window.addEventListener('load', () => setTimeout(hide, 1500));
+    setTimeout(hide, 4000);
+
+    const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => e.target.classList.toggle('in-view', e.isIntersecting));
+    }, { rootMargin: '0px 0px -20% 0px' });
+
+    // Skills already has its own animation
+    document.querySelectorAll('main > section:not(#skills)').forEach(section => {
+        section.classList.add('reveal');
+        sectionObserver.observe(section);
+    });
+})();

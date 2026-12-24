@@ -1531,3 +1531,20 @@ nav {
         transition: none;
     }
 }
+
+/* Dark mode switch keyboard focus */
+.theme-switch input:focus-visible + .slider { outline: 2px solid var(--accent-brand); outline-offset: 3px; }
+
+/* Loading skeleton */
+.skeleton { position: fixed; inset: 56px 0 0; z-index: 900; display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; gap: 4rem; padding: 2rem clamp(1.5rem, 7vw, 8rem); overflow: hidden; background: var(--bg); transition: opacity 0.4s ease; }
+.skeleton.is-done { opacity: 0; pointer-events: none; }
+.bone { height: 16px; margin-bottom: 1rem; border-radius: 8px; background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
+.bone-short { width: 55%; }
+.bone-title { height: 80px; width: 85%; }
+.bone-photo { width: 100%; max-width: 360px; height: auto; aspect-ratio: 0.83; justify-self: center; border-radius: 28px; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (max-width: 900px) { .skeleton { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2rem; } }
+
+/* Section transitions */
+.reveal > *:not(.scroll-cue) { opacity: 0; transform: translateY(40px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.in-view > *:not(.scroll-cue) { opacity: 1; transform: none; }

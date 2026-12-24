@@ -7,7 +7,6 @@
     <script>
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
     </script>
-    <noscript><style>.skeleton { display: none; }</style></noscript>
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -52,17 +51,6 @@
             </button>
         </div>
     </nav>
-
-    <div class="skeleton" id="skeleton" aria-hidden="true">
-        <div>
-            <div class="bone bone-short"></div>
-            <div class="bone bone-title"></div>
-            <div class="bone"></div>
-            <div class="bone"></div>
-            <div class="bone bone-short"></div>
-        </div>
-        <div class="bone bone-photo"></div>
-    </div>
 
     <main>
         <section id="home" class="hero-section">
@@ -319,7 +307,44 @@
 
 
         <section id="projects">
-            <h1 class="page-heading">PROJECT PAGE</h1>
+
+            <div class="project-row">
+                <article class="project-card">
+                    <div class="project-thumb">
+                        <img src="Calculator.png" alt="Calculator screenshot">
+                        <a href="https://cyrusjanbarra-dotcom.github.io/CalcuLalut/" target="_blank" rel="noopener" aria-label="Visit Calculator">Visit Calculator</a>
+                    </div>
+                    <h3>Calculator</h3>
+                    <p>A desk-style calculator built for the web.</p>
+                </article>
+                <article class="project-card">
+                    <div class="project-thumb">
+                        <img src="AttendanceChecker.png" alt="Attendance Checker screenshot">
+                        <a href="https://cyrusjanbarra-dotcom.github.io/AttendanceChecker-SPJ-Almario/" target="_blank" rel="noopener" aria-label="Visit Attendance Checker">Visit Attendance Checker</a>
+                    </div>
+                    <h3>Attendance Checker</h3>
+                    <p>A web app for checking and saving attendance.</p>
+                </article>
+
+                <article class="project-card">
+                    <div class="project-thumb">
+                        <img src="WeatherForecast.png" alt="Weather Forecast screenshot">
+                        <a href="https://cyrusjanbarra-dotcom.github.io/WeatherForecast-CJ/" target="_blank" rel="noopener" aria-label="Visit Weather Forecast">Visit Weather Forecast</a>
+                    </div>
+                    <h3>Weather Forecast</h3>
+                    <p>A simple weather forecast app.</p>
+                </article>
+            
+                <article class="project-card">
+                    <div class="project-thumb">
+                        <img src="LetterWebsite.png" alt="Letter Website screenshot">
+                        <a href="https://cyrusjanbarra-dotcom.github.io/letter/" target="_blank" rel="noopener" aria-label="Visit Letter Website">Visit Letter Website</a>
+                    </div>
+                    <h3>Letter Website</h3>
+                    <p>A simple website letter for my special someone.</p>
+                </article>
+            
+            </div>
         </section>
 
         <section id="contact">

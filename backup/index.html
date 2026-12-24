@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CJ Barra | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <div class="navbar">
+            <div class="name-logo">
+                <span class="name">CJ Barra</span>
+            </div>
+
+            <div class="links-container" id="navLinks">
+                <a href="#home">HOME</a>
+                <a href="#about">ABOUT</a>
+                <a href="#skills">SKILLS</a>
+                <a href="#projects">PROJECTS</a>
+                <a href="#contact">CONTACT</a>
+
+                <div class="menu-theme">
+                    <span class="menu-theme-text">DARK MODE</span>
+                    <label class="theme-switch" for="themeToggle">
+                        <input type="checkbox" id="themeToggle" aria-label="Toggle dark mode">
+                        <span class="slider">
+                            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <circle cx="12" cy="12" r="5"/>
+                                <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                            </svg>
+                            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                            <span class="knob"></span>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="hero-section">
+            <div class="hero-content">
+                <p class="hero-eyebrow">HELLO, I'M</p>
+
+                <h1 class="hero-title">
+                    Cyrus Jan <span>Barra.</span>
+                </h1>
+
+                <p class="hero-role">Grade 10 Student &amp; Aspiring Web Developer</p>
+
+                <p class="hero-intro">
+                    Welcome to my portfolio. I'm a student at Isabela National High School who enjoys
+                    learning web development, creating digital projects, and turning simple ideas into
+                    clean and interactive experiences.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="btn-primary">View My Work <span>→</span></a>
+                    <a href="#about" class="btn-secondary">More About Me</a>
+                </div>
+
+                <div class="hero-meta">
+                    <span class="meta-dot"></span>
+                    <span>Currently learning HTML, CSS &amp; JavaScript</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="photo-glow"></div>
+                <div class="photo-frame">
+                    <img src="openeye.png" alt="Portrait of Cyrus Jan Barra with eyes open" class="profile-photo profile-photo-light">
+                    <img src="closedeye.png" alt="Portrait of Cyrus Jan Barra with eyes closed" class="profile-photo profile-photo-dark">
+                </div>
+                <div class="photo-label">
+                    <span class="label-line"></span>
+                    <span>01 / INTRODUCTION</span>
+                </div>
+            </div>
+
+            <a class="scroll-cue" href="#about" aria-label="Scroll to about section">
+                <span>SCROLL</span>
+                <span class="scroll-line"></span>
+            </a>
+        </section>
+
+        
+
+        <section id="about" class="about-section">
+            <div class="about-container">
+
+                <!-- ABOUT HEADER -->
+                <div class="about-heading">
+                    <p class="section-eyebrow">GET TO KNOW ME</p>
+                    <h1 class="about-title">
+                        A little bit <span>About Me.</span>
+                    </h1>
+                    <p class="about-subtitle">
+                        The person behind the code, the curiosity, and the goals.
+                    </p>
+                </div>
+
+                <!-- MAIN INTRODUCTION -->
+                <div class="about-intro">
+
+                    <article class="about-main">
+                        <span class="about-number">01 / WHO I AM</span>
+
+                        <h2>
+                            Curious mind.<br>
+                            Creative learner.
+                        </h2>
+
+                        <p>
+                            I'm Cyrus Jan D. Barra, a Grade 10 student at
+                            <a href="https://www.facebook.com/IsabelaNHSIlagan"
+                            target="_blank"
+                            rel="noopener noreferrer">
+                                <b>Isabela National High School</b>
+                            </a>.
+
+                            I'm an aspiring developer who enjoys exploring
+                            technology, learning how things work, and turning
+                            ideas into digital projects.
+                        </p>
+                    </article>
+
+                    <!-- PROFILE PHOTO -->
+                    <div class="about-photo">
+                        <div class="about-photo-glow"></div>
+
+                        <div class="about-photo-frame">
+                            <img src="cyrus.jpg"
+                                alt="Portrait of Cyrus Jan Barra"
+                                class="profile-photo-light">
+
+                            <img src="cyrus.jpg"
+                                alt=""
+                                aria-hidden="true"
+                                class="profile-photo-dark">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- HOVER / TAP CARDS -->
+                <div class="about-cards">
+
+                    <article class="about-card" tabindex="0"
+                            role="button" aria-expanded="false">
+
+                        <div class="about-card-heading">
+                            <span class="about-number">02 / WHAT I DO</span>
+                            <span class="about-card-icon">↗</span>
+                        </div>
+
+                        <h2>Learning by building.</h2>
+
+                        <div class="about-card-details">
+                            <p>
+                                I'm currently developing my skills in HTML, CSS,
+                                JavaScript, and C++. I enjoy web development,
+                                problem-solving, and discovering new ways to
+                                improve my projects.
+                            </p>
+
+                            <div class="about-tags">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>C++</span>
+                            </div>
+                        </div>
+                    </article>
+
+
+                    <article class="about-card" tabindex="0"
+                            role="button" aria-expanded="false">
+
+                        <div class="about-card-heading">
+                            <span class="about-number">03 / BEYOND THE SCREEN</span>
+                            <span class="about-card-icon">↗</span>
+                        </div>
+
+                        <h2>More than just code.</h2>
+
+                        <div class="about-card-details">
+                            <p>
+                                When I'm not learning programming, I enjoy
+                                playing video games, listening to music,
+                                solving Rubik's Cubes, and joining mobile
+                                gaming tournaments.
+                            </p>
+                        </div>
+                    </article>
+
+
+                    <article class="about-card" tabindex="0"
+                            role="button" aria-expanded="false">
+
+                        <div class="about-card-heading">
+                            <span class="about-number">04 / WHERE I'M GOING</span>
+                            <span class="about-card-icon">↗</span>
+                        </div>
+
+                        <h2>Building toward the future.</h2>
+
+                        <div class="about-card-details">
+                            <p>
+                                My goal is to become a skilled Full-Stack
+                                Developer who creates useful, functional,
+                                and user-friendly digital experiences.
+                                Every project is another opportunity to
+                                learn and grow.
+                            </p>
+
+                            <span class="about-quote">
+                                "Every line of code is a step toward mastery."
+                            </span>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+
+
+        
+        <section id="skills" class="skills-section">
+            <div class="skills-container">
+
+                <div class="skills-heading">
+                    <p class="section-eyebrow">WHAT I WORK WITH</p>
+                    <h1 class="skills-title">My <span>Skills.</span></h1>
+                    <p class="skills-subtitle">
+                        Programming languages I'm currently learning and exploring.
+                    </p>
+                </div>
+
+                <div class="skills-timeline" aria-label="My current learning path">
+                    <div class="timeline-track" aria-hidden="true"></div>
+
+                    <article class="timeline-item" data-skill-reveal>
+                        <div class="timeline-marker"><span>01</span></div>
+                        <div class="timeline-card">
+                            <span class="timeline-category">STRUCTURE</span>
+                            <div class="timeline-icon html-icon" aria-hidden="true">5</div>
+                            <h2>HTML</h2>
+                            <p>Building the structure and foundation of web pages.</p>
+                            <span class="timeline-status">Currently learning</span>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item" data-skill-reveal>
+                        <div class="timeline-marker"><span>02</span></div>
+                        <div class="timeline-card">
+                            <span class="timeline-category">DESIGN</span>
+                            <div class="timeline-icon css-icon" aria-hidden="true">3</div>
+                            <h2>CSS</h2>
+                            <p>Creating layouts, styling, and responsive designs.</p>
+                            <span class="timeline-status">Currently learning</span>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item" data-skill-reveal>
+                        <div class="timeline-marker"><span>03</span></div>
+                        <div class="timeline-card">
+                            <span class="timeline-category">INTERACTIVITY</span>
+                            <div class="timeline-icon js-icon" aria-hidden="true">JS</div>
+                            <h2>JavaScript</h2>
+                            <p>Making websites interactive with logic and behavior.</p>
+                            <span class="timeline-status">Currently learning</span>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item" data-skill-reveal>
+                        <div class="timeline-marker"><span>04</span></div>
+                        <div class="timeline-card">
+                            <span class="timeline-category">PROGRAMMING</span>
+                            <div class="timeline-icon cpp-icon" aria-hidden="true">C++</div>
+                            <h2>C++</h2>
+                            <p>Practicing programming fundamentals and problem-solving.</p>
+                            <span class="timeline-status">Currently learning</span>
+                        </div>
+                    </article>
+                </div>
+                <p class="timeline-hint"><span aria-hidden="true">←</span> Scroll horizontally to explore <span aria-hidden="true">→</span></p>
+
+            </div>
+        </section>
+
+
+        <section id="projects">
+            <h1 class="page-heading">PROJECT PAGE</h1>
+        </section>
+
+        <section id="contact">
+            <h1 class="page-heading">CONTACT PAGE</h1>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

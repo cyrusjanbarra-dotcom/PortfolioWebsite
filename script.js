@@ -128,11 +128,31 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // LOADING SKELETON AND SECTION TRANSITIONS
 (() => {
-    const skeleton = document.getElementById('skeleton');
-    const hide = () => {
-        skeleton.classList.add('is-done');
-        setTimeout(() => skeleton.remove(), 400);
+    // One skeleton per section, shaped like its content
+    const bone = (type = '') => '<div class="bone ' + type + '"></div>';
+    const text = bone('bone-short') + bone('bone-title') + bone() + bone() + bone('bone-short');
+    const heading = '<div class="sk-head">' + bone('bone-short') + bone('bone-title') + '</div>';
+    const shapes = {
+        home: '<div>' + text + '</div>' + bone('bone-photo'),
+        about: bone('bone-photo') + '<div>' + text + '</div>',
+        skills: heading + '<div class="sk-grid sk-four">' + bone('bone-box').repeat(4) + '</div>',
+        projects: heading + '<div class="sk-grid">' + bone('bone-box').repeat(2) + '</div>',
+        contact: heading + '<div class="sk-head">' + bone() + bone() + bone('bone-short') + '</div>'
     };
+
+    const skeletons = Object.entries(shapes).map(([id, html]) => {
+        const el = document.createElement('div');
+        el.className = 'section-skeleton sk-' + id;
+        el.setAttribute('aria-hidden', 'true');
+        el.innerHTML = html;
+        document.getElementById(id).append(el);
+        return el;
+    });
+
+    const hide = () => skeletons.forEach(el => {
+        el.classList.add('is-done');
+        setTimeout(() => el.remove(), 400);
+    });
     // Stays for 1.5 seconds after loading so it is easy to see
     window.addEventListener('load', () => setTimeout(hide, 1500));
     setTimeout(hide, 4000);

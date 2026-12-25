@@ -1615,3 +1615,9 @@ main > section { position: relative; }
 .project-thumb img { object-fit: contain; }
 .project-card:hover .project-thumb img,
 .project-card:focus-within .project-thumb img { transform: none; }
+
+/* Live visitor counter */
+.visitor-badge { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.65rem; border: 1px solid var(--border); border-radius: 999px; color: var(--text-secondary); font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+.visitor-badge[hidden] { display: none; }
+.visitor-dot { width: 7px; height: 7px; border-radius: 50%; background: #58c76d; animation: visitor-pulse 1.6s ease-out infinite; }
+@keyframes visitor-pulse { from { box-shadow: 0 0 0 0 rgba(88, 199, 109, 0.6); } to { box-shadow: 0 0 0 7px rgba(88, 199, 109, 0); } }

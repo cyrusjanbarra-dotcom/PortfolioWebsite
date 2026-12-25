@@ -167,3 +167,46 @@ document.addEventListener('DOMContentLoaded', () => {
         sectionObserver.observe(section);
     });
 })();
+
+
+// LIVE VISITOR COUNTER (Abacus: https://abacus.jasoncameron.dev)
+(() => {
+    const badge = document.getElementById('visitorBadge');
+    const output = document.getElementById('visitorCount');
+    if (!badge || !output) return;
+
+    const api = 'https://abacus.jasoncameron.dev';
+    const counter = 'cyrusjanbarra-dotcom.github.io/portfolio-visits';
+    // Only the published site adds to the count, so local testing does not
+    const isLive = location.hostname.endsWith('github.io');
+
+    const update = async (action) => {
+        try {
+            const response = await fetch(api + '/' + action + '/' + counter, { cache: 'no-store' });
+            // 404 on 'get' means nobody has been counted yet, so show 0
+            const isNew = action === 'get' && response.status === 404;
+            if (!response.ok && !isNew) return false;
+            const value = isNew ? 0 : (await response.json()).value;
+            output.textContent = value.toLocaleString();
+            badge.hidden = false;
+            return true;
+        } catch (e) {
+            return false; // Keep the last number if the service is unreachable
+        }
+    };
+
+    // One count per visit: refreshing the same tab does not add again
+    let counted = false;
+    try { counted = sessionStorage.getItem('visitCounted') === '1'; } catch (e) {}
+
+    if (isLive && !counted) {
+        update('hit').then(ok => {
+            if (ok) try { sessionStorage.setItem('visitCounted', '1'); } catch (e) {}
+        });
+    } else {
+        update('get');
+    }
+
+    // Refresh the number while the page is open
+    setInterval(() => { if (!document.hidden) update('get'); }, 10000);
+})();

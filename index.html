@@ -8,6 +8,7 @@
         try { if (localStorage.getItem('theme') === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); } catch (e) {}
     </script>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="projects.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -311,52 +312,72 @@
 
 
         <section id="projects">
-
-            <div class="project-row">
-                <article class="project-card">
-                    <div class="project-thumb">
-                        <img src="Calculator.png" alt="Calculator screenshot">
-                        <a href="https://cyrusjanbarra-dotcom.github.io/CalcuLalut/" target="_blank" rel="noopener" aria-label="Visit Calculator">Visit Calculator</a>
-                    </div>
+            <div class="pj-grid" id="projectGrid">
+                <!-- To add a project, copy one whole <article> block and change it -->
+                <!-- Calculator -->
+                <article class="pj-card" data-tech="HTML, CSS, JavaScript" data-details="A desk-style calculator built for the web.">
+                    <img class="pj-shot" src="Calculator.png" alt="Calculator screenshot">
+                    <span class="pj-badge">Live</span>
+                    <span class="pj-kind">Utility tool</span>
                     <h3>Calculator</h3>
                     <p>A desk-style calculator built for the web.</p>
-                </article>
-                <article class="project-card">
-                    <div class="project-thumb">
-                        <img src="AttendanceChecker.png" alt="Attendance Checker screenshot">
-                        <a href="https://cyrusjanbarra-dotcom.github.io/AttendanceChecker-SPJ-Almario/" target="_blank" rel="noopener" aria-label="Visit Attendance Checker">Visit Attendance Checker</a>
+                    <div class="pj-row">
+                        <button class="pj-btn" type="button">Details →</button>
+                        <a class="pj-btn pj-live" href="https://cyrusjanbarra-dotcom.github.io/CalcuLalut/" target="_blank" rel="noopener">Live ↗</a>
                     </div>
+                </article>
+
+                <!-- Attendance Checker -->
+                <article class="pj-card" data-tech="HTML, CSS, JavaScript" data-details="A web app for checking and saving attendance.">
+                    <img class="pj-shot" src="AttendanceChecker.png" alt="Attendance Checker screenshot">
+                    <span class="pj-badge">Live</span>
+                    <span class="pj-kind">School tool</span>
                     <h3>Attendance Checker</h3>
                     <p>A web app for checking and saving attendance.</p>
+                    <div class="pj-row">
+                        <button class="pj-btn" type="button">Details →</button>
+                        <a class="pj-btn pj-live" href="https://cyrusjanbarra-dotcom.github.io/AttendanceChecker-SPJ-Almario/" target="_blank" rel="noopener">Live ↗</a>
+                    </div>
                 </article>
 
-                <article class="project-card">
-                    <div class="project-thumb">
-                        <img src="WeatherForecast.png" alt="Weather Forecast screenshot">
-                        <a href="https://cyrusjanbarra-dotcom.github.io/WeatherForecast-CJ/" target="_blank" rel="noopener" aria-label="Visit Weather Forecast">Visit Weather Forecast</a>
-                    </div>
+                <!-- Weather Forecast -->
+                <article class="pj-card" data-tech="HTML, CSS, JavaScript" data-details="A simple weather forecast app.">
+                    <img class="pj-shot" src="WeatherForecast.png" alt="Weather Forecast screenshot">
+                    <span class="pj-badge">Live</span>
+                    <span class="pj-kind">Weather app</span>
                     <h3>Weather Forecast</h3>
                     <p>A simple weather forecast app.</p>
-                </article>
-            
-                <article class="project-card">
-                    <div class="project-thumb">
-                        <img src="LetterWebsite.png" alt="Letter Website screenshot">
-                        <a href="https://cyrusjanbarra-dotcom.github.io/letter/" target="_blank" rel="noopener" aria-label="Visit Letter Website">Visit Letter Website</a>
+                    <div class="pj-row">
+                        <button class="pj-btn" type="button">Details →</button>
+                        <a class="pj-btn pj-live" href="https://cyrusjanbarra-dotcom.github.io/WeatherForecast-CJ/" target="_blank" rel="noopener">Live ↗</a>
                     </div>
-                    <h3>Letter Website</h3>
-                    <p>A simple website letter for my special someone.</p>
                 </article>
 
-                <article class="project-card">
-                    <div class="project-thumb">
-                        <img src="ExpenseTracker.png" alt="Expense Tracker screenshot">
-                        <a href="https://cyrusjanbarra-dotcom.github.io/ExpenseTracker/" target="_blank" rel="noopener" aria-label="Visit Expense Tracker Website">Visit Expense Tracker Website</a>
+                <!-- Letter Website -->
+                <article class="pj-card" data-tech="HTML, CSS, JavaScript" data-details="A simple website letter for my special someone.">
+                    <img class="pj-shot" src="LetterWebsite.png" alt="Letter Website screenshot">
+                    <span class="pj-badge">Live</span>
+                    <span class="pj-kind">Personal website</span>
+                    <h3>Letter Website</h3>
+                    <p>A simple website letter for my special someone.</p>
+                    <div class="pj-row">
+                        <button class="pj-btn" type="button">Details →</button>
+                        <a class="pj-btn pj-live" href="https://cyrusjanbarra-dotcom.github.io/letter/" target="_blank" rel="noopener">Live ↗</a>
                     </div>
-                    <h3>Expense Tracker Website</h3>
-                    <p>A simple Expense Tracker for my income/expenses</p>
                 </article>
-            
+
+                <!-- Expense Tracker Website -->
+                <article class="pj-card" data-tech="HTML, CSS, JavaScript" data-details="A simple expense tracker for my income and expenses.">
+                    <img class="pj-shot" src="ExpenseTracker.png" alt="Expense Tracker Website screenshot">
+                    <span class="pj-badge">Live</span>
+                    <span class="pj-kind">Money tool</span>
+                    <h3>Expense Tracker Website</h3>
+                    <p>A simple expense tracker for my income and expenses.</p>
+                    <div class="pj-row">
+                        <button class="pj-btn" type="button">Details →</button>
+                        <a class="pj-btn pj-live" href="https://cyrusjanbarra-dotcom.github.io/ExpenseTracker/" target="_blank" rel="noopener">Live ↗</a>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -364,7 +385,9 @@
             <h1 class="page-heading">CONTACT PAGE</h1>
         </section>
     </main>
+    <dialog class="pj-detail" id="projectDetail" aria-label="Project details"></dialog>
 
     <script src="script.js"></script>
+    <script src="projects.js"></script>
 </body>
 </html>
